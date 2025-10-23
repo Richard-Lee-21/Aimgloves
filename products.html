@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品系列 - ProGrip专业棒球打击手套</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans SC', sans-serif; }
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #87CEEB;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: #87CEEB;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        .filter-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .product-card {
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .product-card:hover {
+            transform: translateY(-8px) rotateX(5deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        .price-range-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 3px;
+            background: #ddd;
+            outline: none;
+        }
+        .price-range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #87CEEB;
+            cursor: pointer;
+        }
+        .price-range-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #87CEEB;
+            cursor: pointer;
+            border: none;
+        }
+        .filter-tag {
+            transition: all 0.3s ease;
+        }
+        .filter-tag:hover {
+            transform: scale(1.05);
+        }
+        .filter-tag.active {
+            background: #87CEEB;
+            color: white;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-green-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-gray-900">ProGrip</a>
+                    <span class="ml-2 text-sm text-gray-600">专业棒球装备</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="nav-link text-gray-700 hover:text-gray-900 font-medium">首页</a>
+                        <a href="#" class="nav-link text-gray-900 font-medium">产品系列</a>
+                        <a href="cart.html" class="nav-link text-gray-700 hover:text-gray-900 font-medium">购物车</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-gray-700 hover:text-gray-900">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-24 pb-12 bg-gradient-to-r from-blue-100 to-green-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-black text-gray-900 mb-4">专业棒球打击手套系列</h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    精选优质材料，专业工艺制造，为每一位球员提供最佳的打击体验
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Filters Sidebar -->
+                <div class="lg:w-1/4">
+                    <div class="filter-card rounded-2xl p-6 sticky top-24">
+                        <h3 class="text-xl font-bold text-gray-900 mb-6">筛选条件</h3>
+                        
+                        <!-- Price Range -->
+                        <div class="mb-8">
+                            <h4 class="font-semibold text-gray-900 mb-4">价格区间</h4>
+                            <div class="space-y-4">
+                                <input type="range" id="priceRange" class="price-range-slider w-full" min="0" max="500" value="500" onchange="filterProducts()">
+                                <div class="flex justify-between text-sm text-gray-600">
+                                    <span>¥0</span>
+                                    <span id="priceValue">¥500</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Size Filter -->
+                        <div class="mb-8">
+                            <h4 class="font-semibold text-gray-900 mb-4">尺码</h4>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button class="filter-tag px-3 py-2 rounded-lg border border-gray-300 text-sm hover:bg-gray-100" onclick="toggleFilter(this, 'size', 'S')">S</button>
+                                <button class="filter-tag px-3 py-2 rounded-lg border border-gray-300 text-sm hover:bg-gray-100" onclick="toggleFilter(this, 'size', 'M')">M</button>
+                                <button class="filter-tag px-3 py-2 rounded-lg border border-gray-300 text-sm hover:bg-gray-100" onclick="toggleFilter(this, 'size', 'L')">L</button>
+                                <button class="filter-tag px-3 py-2 rounded-lg border border-gray-300 text-sm hover:bg-gray-100" onclick="toggleFilter(this, 'size', 'XL')">XL</button>
+                            </div>
+                        </div>
+
+                        <!-- Color Filter -->
+                        <div class="mb-8">
+                            <h4 class="font-semibold text-gray-900 mb-4">颜色</h4>
+                            <div class="space-y-2">
+                                <button class="filter-tag w-full px-3 py-2 rounded-lg border border-gray-300 text-sm hover:bg-gray-100 text-left" onclick="toggleFilter(this, 'color', '黑色')">黑色</button>
+                                <button class="filter-tag w-full px-3 py-2 rounded-lg border border-gray-300 text-sm hover:bg-gray-100 text-left" onclick="toggleFilter(this, 'color', '棕色')">棕色</button>
+                                <button class="filter-tag w-full px-3 py-2 rounded-lg border border-gray-300 text-sm hover:bg-gray-100 text-left" onclick="toggleFilter(this, 'color', '白色')">白色</button>
+                                <button class="filter-tag w-full px-3 py-2 rounded-lg border border-gray-300 text-sm hover:bg-gray-100 text-left" onclick="toggleFilter(this, 'color', '红色')">红色</button>
+                                <button class="filter-tag w-full px-3 py-2 rounded-lg border border-gray-300 text-sm hover:bg-gray-100 text-left" onclick="toggleFilter(this, 'color', '蓝色')">蓝色</button>
+                            </div>
+                        </div>
+
+                        <!-- Features Filter -->
+                        <div class="mb-8">
+                            <h4 class="font-semibold text-gray-900 mb-4">功能特性</h4>
+                            <div class="space-y-2">
+                                <button class="filter-tag w-full px-3 py-2 rounded-lg border border-gray-300 text-sm hover:bg-gray-100 text-left" onclick="toggleFilter(this, 'feature', '防水')">防水</button>
+                                <button class="filter-tag w-full px-3 py-2 rounded-lg border border-gray-300 text-sm hover:bg-gray-100 text-left" onclick="toggleFilter(this, 'feature', '防汗')">防汗</button>
+                                <button class="filter-tag w-full px-3 py-2 rounded-lg border border-gray-300 text-sm hover:bg-gray-100 text-left" onclick="toggleFilter(this, 'feature', '透气')">透气</button>
+                                <button class="filter-tag w-full px-3 py-2 rounded-lg border border-gray-300 text-sm hover:bg-gray-100 text-left" onclick="toggleFilter(this, 'feature', '专业级')">专业级</button>
+                            </div>
+                        </div>
+
+                        <!-- Clear Filters -->
+                        <button onclick="clearFilters()" class="w-full bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors">
+                            清除筛选
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="lg:w-3/4">
+                    <!-- Search and Sort -->
+                    <div class="flex flex-col sm:flex-row justify-between items-center mb-8 gap-4">
+                        <div class="relative flex-1 max-w-md">
+                            <input type="text" id="searchInput" placeholder="搜索产品..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" onkeyup="searchProducts()">
+                            <svg class="absolute left-3 top-2.5 h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                        <select id="sortSelect" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" onchange="sortProducts()">
+                            <option value="default">默认排序</option>
+                            <option value="price-low">价格从低到高</option>
+                            <option value="price-high">价格从高到低</option>
+                            <option value="name">名称排序</option>
+                        </select>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                        <!-- Products will be dynamically loaded here -->
+                    </div>
+
+                    <!-- No Results -->
+                    <div id="noResults" class="hidden text-center py-12">
+                        <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.29-1.009-5.824-2.562M15 6.306a7.962 7.962 0 00-6 0M3 3l18 18"></path>
+                        </svg>
+                        <h3 class="text-lg font-medium text-gray-900 mb-2">未找到匹配的产品</h3>
+                        <p class="text-gray-600">请尝试调整筛选条件或搜索关键词</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-bold mb-4">ProGrip</h3>
+                    <p class="text-gray-400 mb-4">
+                        专业棒球打击手套制造商，致力于为每一位球员提供最优质的装备。
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">产品系列</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">竞技系列</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">经典系列</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">轻量系列</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">精英系列</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">客户服务</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">尺码指南</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">退换政策</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">配送信息</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">联系我们</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 ProGrip. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product data
+        const products = [
+            { id: 1, name: 'ProGrip 竞技系列', price: 299, image: 'resources/glove1.jpg', colors: ['红色'], sizes: ['S', 'M', 'L', 'XL'], features: ['防水', '防汗', '专业级'], rating: 4.8, description: '专业级红色打击手套，防水防汗' },
+            { id: 2, name: 'ProGrip 经典系列', price: 399, image: 'resources/glove2.jpg', colors: ['棕色', '黑色'], sizes: ['S', 'M', 'L', 'XL'], features: ['防水', '透气'], rating: 4.9, description: '优质皮革制造，舒适耐用' },
+            { id: 3, name: 'ProGrip 轻量系列', price: 259, image: 'resources/glove3.jpg', colors: ['白色'], sizes: ['S', 'M', 'L'], features: ['透气', '防汗'], rating: 4.7, description: '轻量化设计，透气舒适' },
+            { id: 4, name: 'ProGrip 精英系列', price: 499, image: 'resources/glove4.jpg', colors: ['红色', '黑色'], sizes: ['M', 'L', 'XL'], features: ['防水', '防汗', '透气', '专业级'], rating: 5.0, description: '顶级配置，专业比赛首选' },
+            { id: 5, name: 'ProGrip 训练系列', price: 199, image: 'resources/glove5.jpg', colors: ['黑色', '蓝色'], sizes: ['S', 'M', 'L'], features: ['透气'], rating: 4.5, description: '训练专用，经济实用' },
+            { id: 6, name: 'ProGrip 防水系列', price: 359, image: 'resources/glove6.jpg', colors: ['蓝色', '白色'], sizes: ['M', 'L', 'XL'], features: ['防水', '防汗', '专业级'], rating: 4.8, description: '超强防水，雨天比赛必备' },
+            { id: 7, name: 'ProGrip 透气系列', price: 279, image: 'resources/glove7.jpg', colors: ['黑色', '红色'], sizes: ['S', 'M', 'L'], features: ['透气', '防汗'], rating: 4.6, description: '极致透气，夏季首选' },
+            { id: 8, name: 'ProGrip 专业系列', price: 459, image: 'resources/glove8.jpg', colors: ['棕色', '黑色'], sizes: ['M', 'L', 'XL'], features: ['防水', '防汗', '透气', '专业级'], rating: 4.9, description: '职业选手推荐，顶级性能' },
+            { id: 9, name: 'ProGrip 入门系列', price: 159, image: 'resources/glove1.jpg', colors: ['黑色', '白色'], sizes: ['S', 'M', 'L'], features: ['透气'], rating: 4.3, description: '入门级选择，性价比之王' },
+            { id: 10, name: 'ProGrip 比赛系列', price: 379, image: 'resources/glove2.jpg', colors: ['红色', '蓝色'], sizes: ['M', 'L', 'XL'], features: ['防水', '专业级'], rating: 4.7, description: '比赛专用，稳定发挥' },
+            { id: 11, name: 'ProGrip 秋冬系列', price: 329, image: 'resources/glove3.jpg', colors: ['棕色', '黑色'], sizes: ['S', 'M', 'L', 'XL'], features: ['防水', '透气'], rating: 4.6, description: '保暖防滑，秋冬必备' },
+            { id: 12, name: 'ProGrip 春夏系列', price: 289, image: 'resources/glove4.jpg', colors: ['白色', '蓝色'], sizes: ['S', 'M', 'L'], features: ['透气', '防汗'], rating: 4.8, description: '清爽透气，春夏首选' },
+            { id: 13, name: 'ProGrip 青少年系列', price: 229, image: 'resources/glove5.jpg', colors: ['红色', '黑色', '蓝色'], sizes: ['S', 'M'], features: ['透气'], rating: 4.5, description: '专为青少年设计，舒适贴合' },
+            { id: 14, name: 'ProGrip 成人系列', price: 349, image: 'resources/glove6.jpg', colors: ['黑色', '棕色'], sizes: ['M', 'L', 'XL'], features: ['防水', '防汗'], rating: 4.7, description: '成人标准，专业品质' },
+            { id: 15, name: 'ProGrip 限量版', price: 599, image: 'resources/glove7.jpg', colors: ['黑色', '红色'], sizes: ['M', 'L'], features: ['防水', '防汗', '透气', '专业级'], rating: 5.0, description: '限量发售，收藏价值' }
+        ];
+
+        let filteredProducts = [...products];
+        let activeFilters = {
+            price: 500,
+            sizes: [],
+            colors: [],
+            features: [],
+            search: ''
+        };
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+            updatePriceDisplay();
+        });
+
+        // Render products
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const noResults = document.getElementById('noResults');
+            
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+            
+            noResults.classList.add('hidden');
+            
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card rounded-2xl overflow-hidden shadow-lg fade-in">
+                    <div class="aspect-square overflow-hidden">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">${product.name}</h3>
+                        <p class="text-gray-600 mb-4">${product.description}</p>
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400">
+                                ${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}
+                            </div>
+                            <span class="ml-2 text-sm text-gray-600">${product.rating}</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            ${product.colors.map(color => `<span class="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded">${color}</span>`).join('')}
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-blue-600">¥${product.price}</span>
+                            <button onclick="addToCart(${product.id})" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                加入购物车
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter functions
+        function updatePriceDisplay() {
+            document.getElementById('priceValue').textContent = `¥${activeFilters.price}`;
+        }
+
+        function filterProducts() {
+            const priceRange = document.getElementById('priceRange');
+            activeFilters.price = parseInt(priceRange.value);
+            updatePriceDisplay();
+            applyFilters();
+        }
+
+        function toggleFilter(element, type, value) {
+            element.classList.toggle('active');
+            
+            if (activeFilters[type].includes(value)) {
+                activeFilters[type] = activeFilters[type].filter(item => item !== value);
+            } else {
+                activeFilters[type].push(value);
+            }
+            
+            applyFilters();
+        }
+
+        function searchProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            activeFilters.search = searchTerm;
+            applyFilters();
+        }
+
+        function sortProducts() {
+            const sortValue = document.getElementById('sortSelect').value;
+            
+            switch(sortValue) {
+                case 'price-low':
+                    filteredProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filteredProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'name':
+                    filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                default:
+                    filteredProducts = [...products];
+                    applyFilters();
+                    return;
+            }
+            
+            renderProducts();
+        }
+
+        function applyFilters() {
+            filteredProducts = products.filter(product => {
+                // Price filter
+                if (product.price > activeFilters.price) return false;
+                
+                // Size filter
+                if (activeFilters.sizes.length > 0 && !activeFilters.sizes.some(size => product.sizes.includes(size))) return false;
+                
+                // Color filter
+                if (activeFilters.colors.length > 0 && !activeFilters.colors.some(color => product.colors.includes(color))) return false;
+                
+                // Feature filter
+                if (activeFilters.features.length > 0 && !activeFilters.features.some(feature => product.features.includes(feature))) return false;
+                
+                // Search filter
+                if (activeFilters.search && !product.name.toLowerCase().includes(activeFilters.search) && !product.description.toLowerCase().includes(activeFilters.search)) return false;
+                
+                return true;
+            });
+            
+            renderProducts();
+        }
+
+        function clearFilters() {
+            // Reset all filters
+            activeFilters = {
+                price: 500,
+                sizes: [],
+                colors: [],
+                features: [],
+                search: ''
+            };
+            
+            // Reset UI
+            document.getElementById('priceRange').value = 500;
+            document.getElementById('searchInput').value = '';
+            document.getElementById('sortSelect').value = 'default';
+            
+            // Remove active classes
+            document.querySelectorAll('.filter-tag.active').forEach(tag => {
+                tag.classList.remove('active');
+            });
+            
+            updatePriceDisplay();
+            filteredProducts = [...products];
+            renderProducts();
+        }
+
+        // Shopping cart functionality
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            showNotification('商品已添加到购物车！');
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

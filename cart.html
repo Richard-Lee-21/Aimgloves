@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购物车 - ProGrip专业棒球打击手套</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans SC', sans-serif; }
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #87CEEB;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: #87CEEB;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        .cart-item {
+            transition: all 0.3s ease;
+        }
+        .cart-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .quantity-btn {
+            transition: all 0.2s ease;
+        }
+        .quantity-btn:hover {
+            transform: scale(1.1);
+        }
+        .quantity-btn:active {
+            transform: scale(0.95);
+        }
+        .checkout-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-out {
+            animation: slideOut 0.3s ease-out forwards;
+        }
+        @keyframes slideOut {
+            to { opacity: 0; transform: translateX(-100%); }
+        }
+        .empty-cart-icon {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-green-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-gray-900">ProGrip</a>
+                    <span class="ml-2 text-sm text-gray-600">专业棒球装备</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="nav-link text-gray-700 hover:text-gray-900 font-medium">首页</a>
+                        <a href="products.html" class="nav-link text-gray-700 hover:text-gray-900 font-medium">产品系列</a>
+                        <a href="#" class="nav-link text-gray-900 font-medium">购物车</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-gray-700 hover:text-gray-900">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-24 pb-12 bg-gradient-to-r from-blue-100 to-green-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-black text-gray-900 mb-4">购物车</h1>
+                <p class="text-xl text-gray-600">
+                    查看您的购物清单，完成购买流程
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="cartContent" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Cart Items -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">商品清单</h2>
+                        <div id="cartItems" class="space-y-4">
+                            <!-- Cart items will be dynamically loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="lg:col-span-1">
+                    <div class="checkout-card rounded-2xl p-6 sticky top-24">
+                        <h3 class="text-xl font-bold text-gray-900 mb-6">订单摘要</h3>
+                        
+                        <div class="space-y-4 mb-6">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">商品小计</span>
+                                <span id="subtotal" class="font-semibold">¥0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">运费</span>
+                                <span id="shipping" class="font-semibold">免费</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">优惠</span>
+                                <span id="discount" class="font-semibold text-green-600">-¥0</span>
+                            </div>
+                            <hr class="border-gray-200">
+                            <div class="flex justify-between text-lg font-bold">
+                                <span>总计</span>
+                                <span id="total" class="text-blue-600">¥0</span>
+                            </div>
+                        </div>
+
+                        <!-- Promo Code -->
+                        <div class="mb-6">
+                            <div class="flex gap-2">
+                                <input type="text" id="promoCode" placeholder="输入优惠码" class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <button onclick="applyPromoCode()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors">
+                                    应用
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="space-y-3">
+                            <button onclick="proceedToCheckout()" class="w-full bg-blue-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors">
+                                立即结账
+                            </button>
+                            <a href="products.html" class="block w-full bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-bold text-center hover:bg-gray-300 transition-colors">
+                                继续购物
+                            </a>
+                        </div>
+
+                        <!-- Security Badge -->
+                        <div class="mt-6 text-center">
+                            <div class="flex items-center justify-center text-sm text-gray-600">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                </svg>
+                                安全支付保障
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty Cart -->
+            <div id="emptyCart" class="hidden text-center py-16">
+                <div class="empty-cart-icon mb-8">
+                    <svg class="mx-auto h-24 w-24 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 11-4 0v-6m4 0V8a2 2 0 10-4 0v5.01"></path>
+                    </svg>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">购物车是空的</h2>
+                <p class="text-xl text-gray-600 mb-8">快去选购您心仪的棒球手套吧！</p>
+                <a href="products.html" class="inline-flex items-center bg-blue-600 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-blue-700 transition-all duration-300 transform hover:scale-105">
+                    开始购物
+                    <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-bold mb-4">ProGrip</h3>
+                    <p class="text-gray-400 mb-4">
+                        专业棒球打击手套制造商，致力于为每一位球员提供最优质的装备。
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">产品系列</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="products.html" class="hover:text-white transition-colors">竞技系列</a></li>
+                        <li><a href="products.html" class="hover:text-white transition-colors">经典系列</a></li>
+                        <li><a href="products.html" class="hover:text-white transition-colors">轻量系列</a></li>
+                        <li><a href="products.html" class="hover:text-white transition-colors">精英系列</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">客户服务</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">尺码指南</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">退换政策</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">配送信息</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">联系我们</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 ProGrip. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+        let promoDiscount = 0;
+        let promoCode = '';
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCart();
+            renderCart();
+        });
+
+        // Load cart from localStorage
+        function loadCart() {
+            cart = JSON.parse(localStorage.getItem('cart')) || [];
+        }
+
+        // Save cart to localStorage
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        // Render cart items
+        function renderCart() {
+            const cartItems = document.getElementById('cartItems');
+            const emptyCart = document.getElementById('emptyCart');
+            const cartContent = document.getElementById('cartContent');
+
+            if (cart.length === 0) {
+                cartContent.classList.add('hidden');
+                emptyCart.classList.remove('hidden');
+                return;
+            }
+
+            cartContent.classList.remove('hidden');
+            emptyCart.classList.add('hidden');
+
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item bg-gray-50 rounded-xl p-4 flex items-center space-x-4">
+                    <div class="flex-shrink-0">
+                        <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover rounded-lg">
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="text-lg font-semibold text-gray-900 truncate">${item.name}</h3>
+                        <p class="text-sm text-gray-600">${item.description}</p>
+                        <div class="flex items-center mt-2">
+                            <span class="text-xl font-bold text-blue-600">¥${item.price}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <button onclick="updateQuantity(${item.id}, ${item.quantity - 1})" class="quantity-btn w-8 h-8 bg-gray-200 text-gray-700 rounded-full flex items-center justify-center hover:bg-gray-300">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path>
+                            </svg>
+                        </button>
+                        <span class="text-lg font-semibold w-8 text-center">${item.quantity}</span>
+                        <button onclick="updateQuantity(${item.id}, ${item.quantity + 1})" class="quantity-btn w-8 h-8 bg-gray-200 text-gray-700 rounded-full flex items-center justify-center hover:bg-gray-300">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-lg font-bold text-gray-900">¥${item.price * item.quantity}</div>
+                        <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700 text-sm mt-1 transition-colors">
+                            删除
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            updateOrderSummary();
+        }
+
+        // Update item quantity
+        function updateQuantity(productId, newQuantity) {
+            if (newQuantity <= 0) {
+                removeFromCart(productId);
+                return;
+            }
+
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity = newQuantity;
+                saveCart();
+                renderCart();
+                showNotification('商品数量已更新');
+            }
+        }
+
+        // Remove item from cart
+        function removeFromCart(productId) {
+            const itemElement = event.target.closest('.cart-item');
+            
+            // Add slide out animation
+            itemElement.classList.add('slide-out');
+            
+            setTimeout(() => {
+                cart = cart.filter(item => item.id !== productId);
+                saveCart();
+                renderCart();
+                showNotification('商品已从购物车中移除');
+            }, 300);
+        }
+
+        // Update order summary
+        function updateOrderSummary() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const discount = promoDiscount;
+            const total = subtotal - discount;
+
+            document.getElementById('subtotal').textContent = `¥${subtotal}`;
+            document.getElementById('discount').textContent = `-¥${discount}`;
+            document.getElementById('total').textContent = `¥${total}`;
+        }
+
+        // Apply promo code
+        function applyPromoCode() {
+            const code = document.getElementById('promoCode').value.trim().toUpperCase();
+            
+            // Mock promo codes
+            const promoCodes = {
+                'WELCOME10': { discount: 50, description: '新用户优惠' },
+                'SAVE20': { discount: 100, description: '满减优惠' },
+                'VIP30': { discount: 150, description: 'VIP专享' }
+            };
+
+            if (promoCodes[code]) {
+                promoDiscount = promoCodes[code].discount;
+                promoCode = code;
+                updateOrderSummary();
+                showNotification(`优惠码应用成功！${promoCodes[code].description}`);
+                document.getElementById('promoCode').value = '';
+            } else if (code) {
+                showNotification('无效的优惠码，请检查后重试');
+            } else {
+                showNotification('请输入优惠码');
+            }
+        }
+
+        // Proceed to checkout
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                showNotification('购物车是空的，请先添加商品');
+                return;
+            }
+
+            // Mock checkout process
+            showNotification('正在跳转到支付页面...');
+            
+            setTimeout(() => {
+                alert('感谢您的购买！这是一个演示版本，实际支付功能正在开发中。');
+            }, 1500);
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
